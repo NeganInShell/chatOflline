@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>NEGΛN PARTY CHAT</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%A1%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="bg">
+    <span class="orb o1"></span><span class="orb o2"></span>
+    <span class="orb o3"></span><span class="orb o4"></span>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <!-- Login -->
+  <div id="login" class="login">
+    <div class="login-card glass">
+      <div class="logo">⚡</div>
+      <h1 class="title">NEGΛN <span>PARTY</span> CHAT</h1>
+      <p class="subtitle">چت ریل‌تایم لوکال و خفن</p>
+      <div class="field">
+        <input id="nameInput" maxlength="24" autocomplete="off" spellcheck="false" placeholder="اسمت رو بنویس..." />
+      </div>
+      <button id="joinBtn" class="btn-primary">ورود به پارتی 🎉</button>
+      <p class="hint">با دوستات توی شبکه محلی چت کن — بدون اینترنت</p>
+    </div>
+  </div>
+
+  <!-- App -->
+  <div id="app" class="app hidden">
+    <!-- Sidebar -->
+    <aside class="sidebar glass">
+      <div class="side-head">
+        <div class="brand">⚡ NEGΛN</div>
+        <button id="closeSide" class="icon-btn mobile-only" title="بستن">✕</button>
+      </div>
+
+      <div class="me-card" id="meCard">
+        <div class="me-avatar" id="meAvatar">👤</div>
+        <div class="me-meta">
+          <div class="me-name" id="meName">—</div>
+          <div class="me-bio" id="meBio"></div>
+        </div>
+        <button id="editProfile" class="icon-btn" title="ویرایش پروفایل">✎</button>
+      </div>
+
+      <div class="section-title">
+        <span>گفتگوها</span>
+        <button id="addConv" class="icon-btn sm" title="جدید">＋</button>
+      </div>
+      <ul id="convList" class="conv-list"></ul>
+
+      <div class="section-title">
+        <span>آنلاین <b id="onlineCount" class="cnt">۰</b></span>
+      </div>
+      <ul id="userList" class="user-list"></ul>
+    </aside>
+
+    <!-- Chat -->
+    <main class="chat">
+      <header class="chat-header glass">
+        <button id="openSide" class="icon-btn mobile-only" title="گفتگوها">☰</button>
+        <div class="room" id="roomHead">
+          <div class="room-emoji" id="roomEmoji">💬</div>
+          <div>
+            <div class="room-title" id="roomTitle">پارتی چت</div>
+            <div class="room-sub" id="roomSub">۰ آنلاین</div>
+          </div>
+        </div>
+        <div class="head-actions">
+          <button id="notifyBtn" class="btn-ghost" title="اعلان‌ها">🔔</button>
+          <button id="addMember" class="btn-ghost hidden" title="افزودن عضو">➕</button>
+          <button id="leaveRoom" class="btn-ghost hidden" title="خروج">⎋</button>
+        </div>
+      </header>
+
+      <div id="messages" class="messages"></div>
+
+      <div id="typing" class="typing hidden">
+        <span class="dots"><i></i><i></i><i></i></span>
+        <span id="typingText"></span>
+      </div>
+      <button id="scrollBtn" class="scroll-btn hidden" title="پایین">↓</button>
+
+      <footer class="composer glass">
+        <button id="attachBtn" class="icon-btn" title="پیوست">📎</button>
+        <input id="fileInput" type="file" class="hidden" multiple />
+        <input id="msgInput" placeholder="یه چیزی بنویس..." autocomplete="off" disabled />
+        <button id="sendBtn" class="btn-send" disabled>➤</button>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Modals -->
+  <div id="profileModal" class="modal hidden">
+    <div class="modal-card glass">
+      <h3>پروفایل من</h3>
+      <div class="av-grid" id="avGrid"></div>
+      <div class="field"><input id="bioInput" maxlength="120" placeholder="بیوگرافی (مثلاً: دانشجوی شبکه 🎓)" /></div>
+      <div class="color-grid" id="colorGrid"></div>
+      <div class="modal-actions">
+        <button id="profileSave" class="btn-primary">ذخیره</button>
+        <button id="profileCancel" class="btn-ghost">انصراف</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="dmModal" class="modal hidden">
+    <div class="modal-card glass">
+      <h3>گفتگوی خصوصی</h3>
+      <p class="modal-sub">یه نفر رو انتخاب کن</p>
+      <ul id="dmList" class="pick-list"></ul>
+      <div class="modal-actions">
+        <button id="dmCancel" class="btn-ghost">بستن</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="groupModal" class="modal hidden">
+    <div class="modal-card glass">
+      <h3>گروه جدید</h3>
+      <div class="field"><input id="groupName" maxlength="30" placeholder="نام گروه" /></div>
+      <ul id="groupList" class="pick-list"></ul>
+      <div class="modal-actions">
+        <button id="groupCreate" class="btn-primary">ساختن گروه</button>
+        <button id="groupCancel" class="btn-ghost">انصراف</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="lightbox" class="lightbox hidden">
+    <button id="lbClose" class="icon-btn lb-close">✕</button>
+    <div id="lbContent" class="lb-content"></div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
